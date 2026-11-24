@@ -336,4 +336,130 @@ CREATE TABLE `players_monthly_stats` (
   `physical_load` INTEGER NULL
 );
 
+ALTER TABLE `players_monthly_stats` ADD CONSTRAINT `fk_team_players_players_monthly_stats` FOREIGN KEY (`team_players_id`) REFERENCES `team_players` (`id`);
+
+ALTER TABLE `team_monthly_stats` ADD CONSTRAINT `fk_team_team_monthly_stats` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `calendar_export_recipients` ADD CONSTRAINT `fk_team_players_calendar_export_recipients` FOREIGN KEY (`team_players_id`) REFERENCES `team_players` (`id`);
+
+ALTER TABLE `calendar_export_recipients` ADD CONSTRAINT `fk_calendar_export_calendar_export_recipients` FOREIGN KEY (`calendar_export_id`) REFERENCES `calendar_export` (`id`);
+
+ALTER TABLE `calendar_export_event` ADD CONSTRAINT `fk_calendar_calendar_export_event` FOREIGN KEY (`calendar_id`) REFERENCES `calendar` (`id`);
+
+ALTER TABLE `calendar_export_event` ADD CONSTRAINT `fk_calendar_export_calendar_export_event` FOREIGN KEY (`calendar_export_id`) REFERENCES `calendar_export` (`id`);
+
+ALTER TABLE `calendar_export` ADD CONSTRAINT `fk_calendar_status_calendar_export` FOREIGN KEY (`calendar_status_id`) REFERENCES `calendar_status` (`id`);
+
+ALTER TABLE `calendar` ADD CONSTRAINT `fk_calendar_event_list_calendar` FOREIGN KEY (`calendar_event_list_id`) REFERENCES `calendar_event_list` (`id`);
+
+ALTER TABLE `calendar` ADD CONSTRAINT `fk_team_special_events_calendar` FOREIGN KEY (`team_special_events_id`) REFERENCES `team_special_events` (`id`);
+
+ALTER TABLE `calendar` ADD CONSTRAINT `fk_training_calendar` FOREIGN KEY (`training_id`) REFERENCES `training` (`id`);
+
+ALTER TABLE `calendar` ADD CONSTRAINT `fk_match_calendar` FOREIGN KEY (`match_id`) REFERENCES `match` (`id`);
+
+ALTER TABLE `team_special_events` ADD CONSTRAINT `fk_team_team_special_events` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `match_players_periods` ADD CONSTRAINT `fk_match__match_event_list_match_players_periods` FOREIGN KEY (`match__match_event_list_id`) REFERENCES `match__match_event_list` (`id`);
+
+ALTER TABLE `match_players_periods` ADD CONSTRAINT `fk_match_event_list_match_players_periods` FOREIGN KEY (`match_event_list_id`) REFERENCES `match_event_list` (`id`);
+
+ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_lineup_match__match_event_list` FOREIGN KEY (`secondary_match_lineup_id`) REFERENCES `match_lineup` (`id`);
+
+ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_lineup_match__match_event_list` FOREIGN KEY (`primary_match_lineup_id`) REFERENCES `match_lineup` (`id`);
+
+ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_event_list_match__match_event_list` FOREIGN KEY (`match_event_list_id`) REFERENCES `match_event_list` (`id`);
+
+ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_match__match_event_list` FOREIGN KEY (`match_id`) REFERENCES `match` (`id`);
+
+ALTER TABLE `match_lineup` ADD CONSTRAINT `fk_formation_positions_match_lineup` FOREIGN KEY (`formation_positions_id`) REFERENCES `formation_positions` (`id`);
+
+ALTER TABLE `match_lineup` ADD CONSTRAINT `fk_match_match_lineup` FOREIGN KEY (`match_id`) REFERENCES `match` (`id`);
+
+ALTER TABLE `match_lineup` ADD CONSTRAINT `fk_team_players_match_lineup` FOREIGN KEY (`team_players_id`) REFERENCES `team_players` (`id`);
+
+ALTER TABLE `match` ADD CONSTRAINT `fk_formation_match` FOREIGN KEY (`formation_id`) REFERENCES `formation` (`id`);
+
+ALTER TABLE `match` ADD CONSTRAINT `fk_result_match` FOREIGN KEY (`result_id`) REFERENCES `result` (`id`);
+
+ALTER TABLE `match` ADD CONSTRAINT `fk_event_status_match` FOREIGN KEY (`event_status_id`) REFERENCES `event_status` (`id`);
+
+ALTER TABLE `match` ADD CONSTRAINT `fk_team_match` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `match` ADD CONSTRAINT `fk_team_league_match` FOREIGN KEY (`team_leagues_id`) REFERENCES `team_league` (`id`);
+
+ALTER TABLE `formation_positions` ADD CONSTRAINT `fk_positions_formation_positions` FOREIGN KEY (`positions_id`) REFERENCES `positions` (`id`);
+
+ALTER TABLE `formation_positions` ADD CONSTRAINT `fk_formation_formation_positions` FOREIGN KEY (`formation_id`) REFERENCES `formation` (`id`);
+
+ALTER TABLE `training__exercise` ADD CONSTRAINT `fk_individual_trainings_training__exercise` FOREIGN KEY (`individual_trainings_id`) REFERENCES `individual_trainings` (`id`);
+
+ALTER TABLE `training__exercise` ADD CONSTRAINT `fk_training_training__exercise` FOREIGN KEY (`training_id`) REFERENCES `training` (`id`);
+
+ALTER TABLE `training__exercise` ADD CONSTRAINT `fk_exercise_training__exercise` FOREIGN KEY (`excercise_id`) REFERENCES `exercise` (`id`);
+
+ALTER TABLE `individual_trainings` ADD CONSTRAINT `fk_training_type_individual_trainings` FOREIGN KEY (`training_type_id`) REFERENCES `training_type` (`id`);
+
+ALTER TABLE `individual_trainings` ADD CONSTRAINT `fk_team_players_individual_trainings` FOREIGN KEY (`team_players_id`) REFERENCES `team_players` (`id`);
+
+ALTER TABLE `training_attendance` ADD CONSTRAINT `fk_appaered_status_training_attendance` FOREIGN KEY (`appaered_status_id`) REFERENCES `appaered_status` (`id`);
+
+ALTER TABLE `training_attendance` ADD CONSTRAINT `fk_training_training_attendance` FOREIGN KEY (`training_id`) REFERENCES `training` (`id`);
+
+ALTER TABLE `training_attendance` ADD CONSTRAINT `fk_team_players_training_attendance` FOREIGN KEY (`team_players_id`) REFERENCES `team_players` (`id`);
+
+ALTER TABLE `training` ADD CONSTRAINT `fk_training_type_training` FOREIGN KEY (`training_type_id`) REFERENCES `training_type` (`id`);
+
+ALTER TABLE `training` ADD CONSTRAINT `fk_event_status_training` FOREIGN KEY (`event_status_id`) REFERENCES `event_status` (`id`);
+
+ALTER TABLE `training` ADD CONSTRAINT `fk_team_training` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `exercise_favorites` ADD CONSTRAINT `fk_exercise_exercise_favorites` FOREIGN KEY (`exercise_id`) REFERENCES `exercise` (`id`);
+
+ALTER TABLE `exercise_favorites` ADD CONSTRAINT `fk_team_exercise_favorites` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `exercise_favorites` ADD CONSTRAINT `fk_user_exercise_favorites` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`);
+
+ALTER TABLE `exercise` ADD CONSTRAINT `fk_exercise_tools_exercise` FOREIGN KEY (`exercise_tools_id`) REFERENCES `exercise_tools` (`id`);
+
+ALTER TABLE `exercise` ADD CONSTRAINT `fk_exercise_dictionary_exercise` FOREIGN KEY (`excercise_dictionary_id`) REFERENCES `exercise_dictionary` (`id`);
+
+ALTER TABLE `exercise_dictionary` ADD CONSTRAINT `fk_team_exercise_dictionary` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `exercise_dictionary` ADD CONSTRAINT `fk_exercise_categories_exercise_dictionary` FOREIGN KEY (`exercise_categories_id`) REFERENCES `exercise_categories` (`id`);
+
+ALTER TABLE `team_players` ADD CONSTRAINT `fk_positions_team_players` FOREIGN KEY (`positions_id`) REFERENCES `positions` (`id`);
+
+ALTER TABLE `team_players` ADD CONSTRAINT `fk_players_team_players` FOREIGN KEY (`players_id`) REFERENCES `players` (`id`);
+
+ALTER TABLE `team_players` ADD CONSTRAINT `fk_team_team_players` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_invitation_status_team_invitations` FOREIGN KEY (`invitation_status_id`) REFERENCES `invitation_status` (`id`);
+
+ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_user_team_invitations` FOREIGN KEY (`invited_by_user_id`) REFERENCES `user` (`id`);
+
+ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_role_team_invitations` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`);
+
+ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_user_team_invitations` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`);
+
+ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_team_team_invitations` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `positions` ADD CONSTRAINT `fk_sport_positions` FOREIGN KEY (`sport_id`) REFERENCES `sport` (`id`);
+
+ALTER TABLE `team` ADD CONSTRAINT `fk_team_status_team` FOREIGN KEY (`team_status_id`) REFERENCES `team_status` (`id`);
+
+ALTER TABLE `team` ADD CONSTRAINT `fk_sport_team` FOREIGN KEY (`sport_id`) REFERENCES `sport` (`id`);
+
+ALTER TABLE `team` ADD CONSTRAINT `fk_age_group_team` FOREIGN KEY (`age_group_id`) REFERENCES `age_group` (`id`);
+
+ALTER TABLE `team_league` ADD CONSTRAINT `fk_team_team_league` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `team_league` ADD CONSTRAINT `fk_leagues_team_league` FOREIGN KEY (`leagues_id`) REFERENCES `leagues` (`id`);
+
+ALTER TABLE `user__team__role` ADD CONSTRAINT `fk_team_user__team__role` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`);
+
+ALTER TABLE `user__team__role` ADD CONSTRAINT `fk_user_user__team__role` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`);
+
+ALTER TABLE `user__team__role` ADD CONSTRAINT `fk_role_user__team__role` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`);
+
 COMMIT;
