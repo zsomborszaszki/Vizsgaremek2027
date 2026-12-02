@@ -1,5 +1,7 @@
 START TRANSACTION;
 
+CREATE DATABASE IF NOT EXISTS TeamPerformance;
+
 CREATE TABLE `role` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `name` VARCHAR(255) NULL
@@ -58,16 +60,18 @@ CREATE TABLE `team` (
 
 CREATE TABLE `team_league` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `leagues_id` INTEGER NULL UNIQUE,
-  `season` VARCHAR(255) NULL UNIQUE,
-  `team_id` INTEGER NULL UNIQUE
+  `leagues_id` INTEGER NULL,
+  `season` VARCHAR(255) NULL,
+  `team_id` INTEGER NULL,
+  UNIQUE (`team_id`, `leagues_id`, `season`)
 );
 
 CREATE TABLE `user__team__role` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `role_id` INTEGER NULL,
-  `user_id` INTEGER NULL UNIQUE,
-  `team_id` INTEGER NULL UNIQUE
+  `user_id` INTEGER NULL,
+  `team_id` INTEGER NULL,
+  UNIQUE (`user_id`, `team_id`, `role_id`)
 );
 
 CREATE TABLE `invitation_status` (
@@ -79,8 +83,8 @@ CREATE TABLE `team_invitations` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `team_id` INTEGER NULL,
   `invitation_token` VARCHAR(255) NULL UNIQUE,
-  `user_id` INTEGER NULL UNIQUE,
-  `role_id` INTEGER NULL UNIQUE,
+  `user_id` INTEGER NULL,
+  `role_id` INTEGER NULL,
   `invited_by_user_id` INTEGER NULL,
   `invitation_status_id` INTEGER NULL,
   `created_at` DATETIME NULL
@@ -98,10 +102,12 @@ CREATE TABLE `players` (
 
 CREATE TABLE `team_players` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `team_id` INTEGER NULL UNIQUE,
-  `players_id` INTEGER NULL UNIQUE,
+  `team_id` INTEGER NULL,
+  `players_id` INTEGER NULL,
   `positions_id` INTEGER NULL,
-  `shirt_number` INTEGER NULL UNIQUE
+  `shirt_number` INTEGER NULL,
+  UNIQUE (`team_id`, `players_id`),
+  UNIQUE (`team_id`, `shirt_number`)
 );
 
 CREATE TABLE `exercise_tools` (
@@ -121,7 +127,7 @@ CREATE TABLE `exercise_dictionary` (
   `description` VARCHAR(255) NULL,
   `min_players` INTEGER NULL,
   `field_size` FLOAT NULL,
-  `team_id` INTEGER NULL UNIQUE
+  `team_id` INTEGER NULL
 );
 
 CREATE TABLE `exercise` (
@@ -137,9 +143,10 @@ CREATE TABLE `exercise` (
 
 CREATE TABLE `exercise_favorites` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `user_id` INTEGER NULL UNIQUE,
-  `team_id` INTEGER NULL UNIQUE,
-  `exercise_id` INTEGER NULL UNIQUE
+  `user_id` INTEGER NULL,
+  `team_id` INTEGER NULL,
+  `exercise_id` INTEGER NULL,
+  UNIQUE (`user_id`, `team_id`, `exercise_id`)
 );
 
 CREATE TABLE `appaered_status` (
@@ -160,7 +167,7 @@ CREATE TABLE `training_type` (
 CREATE TABLE `training` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `name` INTEGER NULL,
-  `team_id` INTEGER NULL UNIQUE,
+  `team_id` INTEGER NULL,
   `start_datetime` DATETIME NULL,
   `length` INTEGER NULL,
   `end_datetime` DATETIME NULL,
@@ -172,9 +179,10 @@ CREATE TABLE `training` (
 
 CREATE TABLE `training_attendance` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `team_players_id` INTEGER NULL UNIQUE,
-  `training_id` INTEGER NULL UNIQUE,
-  `appaered_status_id` INTEGER NULL UNIQUE
+  `team_players_id` INTEGER NULL,
+  `training_id` INTEGER NULL,
+  `appaered_status_id` INTEGER NULL,
+  UNIQUE (`team_players_id`, `training_id`)
 );
 
 CREATE TABLE `individual_trainings` (
@@ -211,8 +219,9 @@ CREATE TABLE `formation` (
 
 CREATE TABLE `formation_positions` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `formation_id` INTEGER NULL UNIQUE,
-  `positions_id` INTEGER NULL UNIQUE
+  `formation_id` INTEGER NULL,
+  `positions_id` INTEGER NULL,
+  UNIQUE (`formation_id`, `positions_id`)
 );
 
 CREATE TABLE `result` (
@@ -239,10 +248,12 @@ CREATE TABLE `match` (
 
 CREATE TABLE `match_lineup` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `team_players_id` INTEGER NULL UNIQUE,
-  `match_id` INTEGER NULL UNIQUE,
+  `team_players_id` INTEGER NULL,
+  `match_id` INTEGER NULL,
   `is_starter` BOOLEAN NULL,
-  `formation_positions_id` INTEGER NULL UNIQUE
+  `formation_positions_id` INTEGER NULL,
+  UNIQUE (`team_players_id`, `match_id`),
+  UNIQUE (`match_id`, `formation_positions_id`)
 );
 
 CREATE TABLE `match__match_event_list` (
@@ -279,11 +290,11 @@ CREATE TABLE `team_special_events` (
 CREATE TABLE `calendar` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `name` VARCHAR(255) NULL,
-  `date` DATETIME NULL UNIQUE,
+  `date` DATETIME NULL,
   `match_id` INTEGER NULL UNIQUE,
   `training_id` INTEGER NULL UNIQUE,
   `team_special_events_id` INTEGER NULL UNIQUE,
-  `calendar_event_list_id` INTEGER NULL UNIQUE
+  `calendar_event_list_id` INTEGER NULL
 );
 
 CREATE TABLE `calendar_status` (
@@ -311,8 +322,8 @@ CREATE TABLE `calendar_export_recipients` (
 
 CREATE TABLE `team_monthly_stats` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `team_id` INTEGER NULL UNIQUE,
-  `date` DATETIME NULL UNIQUE,
+  `team_id` INTEGER NULL,
+  `date` DATETIME NULL,
   `match_count` INTEGER NULL,
   `win_count` INTEGER NULL,
   `loss_count` INTEGER NULL,
@@ -320,20 +331,22 @@ CREATE TABLE `team_monthly_stats` (
   `conceded_goal_count` INTEGER NULL,
   `goal_count` INTEGER NULL,
   `training_count` INTEGER NULL,
-  `training_avg_appaerence` INTEGER NULL
+  `training_avg_appaerence` INTEGER NULL,
+  UNIQUE (`team_id`, `date`)
 );
 
 CREATE TABLE `players_monthly_stats` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `team_players_id` INTEGER NULL UNIQUE,
-  `date` DATETIME NULL UNIQUE,
+  `team_players_id` INTEGER NULL,
+  `date` DATETIME NULL,
   `match_played_count` INTEGER NULL,
   `played_minutes` INTEGER NULL,
   `goal_count` INTEGER NULL,
   `yellow_card_count` INTEGER NULL,
   `red_card_count` INTEGER NULL,
   `training_appaerence` INTEGER NULL,
-  `physical_load` INTEGER NULL
+  `physical_load` INTEGER NULL,
+  UNIQUE (`team_players_id`, `date`)
 );
 
 ALTER TABLE `players_monthly_stats` ADD CONSTRAINT `fk_team_players_players_monthly_stats` FOREIGN KEY (`team_players_id`) REFERENCES `team_players` (`id`);
@@ -364,9 +377,9 @@ ALTER TABLE `match_players_periods` ADD CONSTRAINT `fk_match__match_event_list_m
 
 ALTER TABLE `match_players_periods` ADD CONSTRAINT `fk_match_event_list_match_players_periods` FOREIGN KEY (`match_event_list_id`) REFERENCES `match_event_list` (`id`);
 
-ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_lineup_match__match_event_list` FOREIGN KEY (`secondary_match_lineup_id`) REFERENCES `match_lineup` (`id`);
+ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_lineup_match__match_event_list_secondary` FOREIGN KEY (`secondary_match_lineup_id`) REFERENCES `match_lineup` (`id`);
 
-ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_lineup_match__match_event_list` FOREIGN KEY (`primary_match_lineup_id`) REFERENCES `match_lineup` (`id`);
+ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_lineup_match__match_event_list_primary` FOREIGN KEY (`primary_match_lineup_id`) REFERENCES `match_lineup` (`id`);
 
 ALTER TABLE `match__match_event_list` ADD CONSTRAINT `fk_match_event_list_match__match_event_list` FOREIGN KEY (`match_event_list_id`) REFERENCES `match_event_list` (`id`);
 
@@ -436,7 +449,7 @@ ALTER TABLE `team_players` ADD CONSTRAINT `fk_team_team_players` FOREIGN KEY (`t
 
 ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_invitation_status_team_invitations` FOREIGN KEY (`invitation_status_id`) REFERENCES `invitation_status` (`id`);
 
-ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_user_team_invitations` FOREIGN KEY (`invited_by_user_id`) REFERENCES `user` (`id`);
+ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_user_team_invitations_invited_by` FOREIGN KEY (`invited_by_user_id`) REFERENCES `user` (`id`);
 
 ALTER TABLE `team_invitations` ADD CONSTRAINT `fk_role_team_invitations` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`);
 
