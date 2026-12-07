@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TeamPerformance.Core/TeamPerformance.Core.csproj" Id="d4d6ed9f-12c9-4362-9a3e-a6d68505eadf" />
+  <Project Path="TeamPerformance.Infrastructure/TeamPerformance.Infrastructure.csproj" Id="16108809-7907-4ee2-b17c-5e91d97f1aa2" />
+  <Project Path="TeamPerformance.WinForms/TeamPerformance.WinForms.csproj" />
+</Solution>
