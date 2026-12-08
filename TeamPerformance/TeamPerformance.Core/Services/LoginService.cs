@@ -15,7 +15,13 @@ namespace TeamPerformance.Core.Services
             EmailNotVerified
         }
 
-        private readonly IUserRepository _
+        private readonly IUserRepository _userRepository;
+        private readonly IPasswordHasher _passwordHasher;
+
+        public LoginService(IUserRepository userRepository, IPasswordHasher passwordHasher)
+        { 
+
+        }
 
     }
 }
