@@ -8,7 +8,7 @@ namespace TeamPerformance.Infrastructure.Repositories
 {
     public class UserRepository
     {
-        public static void CreateUser(MySqlConnection DataBaseConnection, string FirstName, string LastName, string Email, string Password, string TelephoneNumber, DateTime CreatedAt, string ProfilePicture)
+        public static void CreateUser(MySqlConnection DataBaseConnection, string FirstName, string LastName, string Email, string EmailVerificationToken,string Password, string TelephoneNumber, DateTime CreatedAt, string ProfilePicture)
         {
             CreatedAt = DateTime.Parse(DateTime.Now.ToString("yyyy-mm-dd:g"));
             string HashedPassword = PasswordHasher.HashPassword(Password);
@@ -28,7 +28,7 @@ namespace TeamPerformance.Infrastructure.Repositories
                     cmd.Parameters.AddWithValue("lastname", LastName);
                     cmd.Parameters.AddWithValue("email", Email);
                     cmd.Parameters.AddWithValue("is_email_verified", false);
-                    cmd.Parameters.AddWithValue("email_verification_token", ?);
+                    cmd.Parameters.AddWithValue("email_verification_token", EmailVerificationToken);
                     cmd.Parameters.AddWithValue("password_hash", HashedPassword);
                     cmd.Parameters.AddWithValue("profile_pic", ProfilePicture);
                     cmd.Parameters.AddWithValue("telephone_number", TelephoneNumber);
@@ -48,5 +48,6 @@ namespace TeamPerformance.Infrastructure.Repositories
             }
 
         }
+        
     }
 }
