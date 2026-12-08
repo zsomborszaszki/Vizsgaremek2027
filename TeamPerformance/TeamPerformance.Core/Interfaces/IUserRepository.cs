@@ -5,7 +5,7 @@ using TeamPerformance.Core.Models;
 
 namespace TeamPerformance.Core.Interfaces
 {
-    internal interface IUserRepository
+    public interface IUserRepository
     {
         User GetUserByEmail(string email);
         void CreateUser(User user);

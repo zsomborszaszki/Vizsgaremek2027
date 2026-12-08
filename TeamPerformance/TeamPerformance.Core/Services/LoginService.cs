@@ -20,7 +20,16 @@ namespace TeamPerformance.Core.Services
 
         public LoginService(IUserRepository userRepository, IPasswordHasher passwordHasher)
         { 
-
+            _userRepository = userRepository;
+            _passwordHasher = passwordHasher;
+        }
+        
+        public LoginResult Login(string email, string password)
+        {
+            if(string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            {
+                return LoginResult.InvalidInput;
+            }
         }
 
     }
