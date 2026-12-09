@@ -91,14 +91,6 @@ namespace TeamPerformance.Infrastructure.Repositories
         }
         public static void VerifyEmail(MySqlConnection DataBaseConnection, User user)
         {
-            using (MySqlConnection conn = )
-            {
-
-            }
-            if ()
-            {
-
-            }
             try
             {
                 using (var cmd = new MySqlCommand())
