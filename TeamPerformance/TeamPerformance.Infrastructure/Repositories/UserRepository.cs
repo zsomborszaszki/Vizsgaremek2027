@@ -5,35 +5,34 @@ using System.Text;
 using TeamPerformance.Core.Models;
 using TeamPerformance.Infrastructure.Security;
 
+
 namespace TeamPerformance.Infrastructure.Repositories
 {
     public class UserRepository
     {
-        public static void CreateUser(MySqlConnection DataBaseConnection, string FirstName, string LastName, string Email, string EmailVerificationToken,string Password, string TelephoneNumber, DateTime CreatedAt, string ProfilePicture)
+        public static void CreateUser(MySqlConnection DataBaseConnection, User user)
         {
-            CreatedAt = DateTime.Parse(DateTime.Now.ToString("yyyy-mm-dd:g"));
-            string HashedPassword = PasswordHasher.HashPassword(Password);
+            
+            
             try
             {
                 using (var cmd = new MySqlCommand())
                 {
                     cmd.Connection = DataBaseConnection;
                     cmd.CommandText = @"INSERT INTO user(firstname,lastname,email,
-                                                    is_email_verified,email_verification_token,password_hash,profile_pic,
+                                                    is_email_verified,password_hash,
                                                     telephone_number,created_at) 
 
                                                 VALUES(@firstname,@lastname,@email,
-                                                                @is_email_verified,@email_verification_token,@password_hash,@profile_pic,
+                                                                @is_email_verified,@password_hash,
                                                                 @telephone_number,@created_at)";
-                    cmd.Parameters.AddWithValue("firstname", FirstName);
-                    cmd.Parameters.AddWithValue("lastname", LastName);
-                    cmd.Parameters.AddWithValue("email", Email);
+                    cmd.Parameters.AddWithValue("firstname", user.FirstName);
+                    cmd.Parameters.AddWithValue("lastname", user.LastName);
+                    cmd.Parameters.AddWithValue("email", user.Email);
                     cmd.Parameters.AddWithValue("is_email_verified", false);
-                    cmd.Parameters.AddWithValue("email_verification_token", EmailVerificationToken);
-                    cmd.Parameters.AddWithValue("password_hash", HashedPassword);
-                    cmd.Parameters.AddWithValue("profile_pic", ProfilePicture);
-                    cmd.Parameters.AddWithValue("telephone_number", TelephoneNumber);
-                    cmd.Parameters.AddWithValue("created_at", CreatedAt);
+                    cmd.Parameters.AddWithValue("password_hash", user.PasswordHash);
+                    cmd.Parameters.AddWithValue("telephone_number", user.PhoneNumber);
+                    cmd.Parameters.AddWithValue("created_at", user.CreatedAt);
                     int RowsAffected = cmd.ExecuteNonQuery();
                     if (RowsAffected == 0)
                     {
@@ -109,6 +108,32 @@ namespace TeamPerformance.Infrastructure.Repositories
             }
             catch (Exception)
             {
+                throw;
+            }
+        }
+        public static void UpdatePassword(MySqlConnection DataBaseConnection, string NewPassword,string UserEmail)
+        {
+            string NewPasswordHash = PasswordHasher.HashPassword(NewPassword);
+            try
+            {
+                using (MySqlCommand cmd = new MySqlCommand())
+                {
+                    cmd.Connection = DataBaseConnection;
+                    cmd.CommandText = "UPDATE user SET password_hash=@password_hash WHERE email=@email";
+                    cmd.Parameters.AddWithValue("password_hash", NewPasswordHash);
+                    cmd.Parameters.AddWithValue("email", UserEmail);
+                    int RowsAffected = cmd.ExecuteNonQuery();
+                    if (RowsAffected == 0)
+                    {
+                        Console.WriteLine("A felhasználó jelszava nem frissült!");
+                    }
+                    cmd.Parameters.Clear();
+
+                }
+            }
+            catch (Exception)
+            {
+
                 throw;
             }
         }
