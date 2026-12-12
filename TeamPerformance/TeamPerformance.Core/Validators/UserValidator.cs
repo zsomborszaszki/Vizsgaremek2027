@@ -4,7 +4,7 @@ using System.Text;
 
 namespace TeamPerformance.Core.Validators
 {
-    internal class UserValidator
+    public class UserValidator
     {
         public bool IsValidEmail(string email)
         {
@@ -27,5 +27,6 @@ namespace TeamPerformance.Core.Validators
             return phoneNumber.All(char.IsDigit) && phoneNumber.Length == 11;
         }
 
+        
     }
 }
