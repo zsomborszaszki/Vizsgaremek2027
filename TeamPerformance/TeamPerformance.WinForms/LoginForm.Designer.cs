@@ -28,75 +28,212 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel1 = new Panel();
-            panel2 = new Panel();
-            button2 = new Button();
+            RegisterBtn = new Button();
+            LoginBtn = new Button();
+            AboutBtn = new Button();
+            NavBtn2 = new Button();
+            LabelTitle = new Label();
+            FormContainer = new Panel();
+            SubmitBtn = new Button();
+            checkBox1 = new CheckBox();
+            label4 = new Label();
+            PasswordTextBox = new TextBox();
+            EmailTextBox = new TextBox();
+            label3 = new Label();
+            label2 = new Label();
+            label1 = new Label();
             button1 = new Button();
-            panel2.SuspendLayout();
+            FormContainer.SuspendLayout();
             SuspendLayout();
             // 
-            // panel1
+            // RegisterBtn
             // 
-            panel1.AutoSize = true;
-            panel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            panel1.Location = new Point(1, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(0, 0);
-            panel1.TabIndex = 0;
+            RegisterBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            RegisterBtn.Location = new Point(780, 12);
+            RegisterBtn.Name = "RegisterBtn";
+            RegisterBtn.Size = new Size(75, 23);
+            RegisterBtn.TabIndex = 1;
+            RegisterBtn.Text = "Register";
+            RegisterBtn.UseVisualStyleBackColor = true;
+            RegisterBtn.Click += RegisterBtn_Click;
             // 
-            // panel2
+            // LoginBtn
             // 
-            panel2.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            panel2.Controls.Add(button2);
-            panel2.Controls.Add(button1);
-            panel2.Dock = DockStyle.Fill;
-            panel2.Location = new Point(0, 0);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(800, 450);
-            panel2.TabIndex = 1;
-            panel2.Paint += panel2_Paint;
+            LoginBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            LoginBtn.Location = new Point(682, 12);
+            LoginBtn.Name = "LoginBtn";
+            LoginBtn.Size = new Size(75, 23);
+            LoginBtn.TabIndex = 2;
+            LoginBtn.Text = "Login";
+            LoginBtn.UseVisualStyleBackColor = true;
             // 
-            // button2
+            // AboutBtn
             // 
-            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button2.Location = new Point(711, 413);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 1;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
+            AboutBtn.Location = new Point(33, 12);
+            AboutBtn.Name = "AboutBtn";
+            AboutBtn.Size = new Size(75, 23);
+            AboutBtn.TabIndex = 3;
+            AboutBtn.Text = "About Us";
+            AboutBtn.UseVisualStyleBackColor = true;
+            // 
+            // NavBtn2
+            // 
+            NavBtn2.Location = new Point(129, 12);
+            NavBtn2.Name = "NavBtn2";
+            NavBtn2.Size = new Size(75, 23);
+            NavBtn2.TabIndex = 4;
+            NavBtn2.Text = "NavBtn";
+            NavBtn2.UseVisualStyleBackColor = true;
+            // 
+            // LabelTitle
+            // 
+            LabelTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            LabelTitle.Font = new Font("Segoe UI", 16F);
+            LabelTitle.Location = new Point(301, 9);
+            LabelTitle.Name = "LabelTitle";
+            LabelTitle.Size = new Size(260, 119);
+            LabelTitle.TabIndex = 5;
+            LabelTitle.Text = "TeamPerformance";
+            LabelTitle.TextAlign = ContentAlignment.TopCenter;
+            // 
+            // FormContainer
+            // 
+            FormContainer.BorderStyle = BorderStyle.FixedSingle;
+            FormContainer.Controls.Add(button1);
+            FormContainer.Controls.Add(SubmitBtn);
+            FormContainer.Controls.Add(checkBox1);
+            FormContainer.Controls.Add(label4);
+            FormContainer.Controls.Add(PasswordTextBox);
+            FormContainer.Controls.Add(EmailTextBox);
+            FormContainer.Controls.Add(label3);
+            FormContainer.Controls.Add(label2);
+            FormContainer.Controls.Add(label1);
+            FormContainer.Location = new Point(101, 88);
+            FormContainer.Name = "FormContainer";
+            FormContainer.Size = new Size(215, 270);
+            FormContainer.TabIndex = 6;
+            // 
+            // SubmitBtn
+            // 
+            SubmitBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            SubmitBtn.Location = new Point(9, 229);
+            SubmitBtn.Name = "SubmitBtn";
+            SubmitBtn.Size = new Size(57, 23);
+            SubmitBtn.TabIndex = 7;
+            SubmitBtn.Text = "Login";
+            SubmitBtn.UseVisualStyleBackColor = true;
+            // 
+            // checkBox1
+            // 
+            checkBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            checkBox1.AutoSize = true;
+            checkBox1.Location = new Point(107, 176);
+            checkBox1.Name = "checkBox1";
+            checkBox1.Size = new Size(15, 14);
+            checkBox1.TabIndex = 6;
+            checkBox1.UseVisualStyleBackColor = true;
+            // 
+            // label4
+            // 
+            label4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            label4.AutoSize = true;
+            label4.Location = new Point(9, 175);
+            label4.Name = "label4";
+            label4.Size = new Size(85, 15);
+            label4.TabIndex = 5;
+            label4.Text = "Remember Me";
+            // 
+            // PasswordTextBox
+            // 
+            PasswordTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            PasswordTextBox.Location = new Point(9, 139);
+            PasswordTextBox.Name = "PasswordTextBox";
+            PasswordTextBox.Size = new Size(180, 23);
+            PasswordTextBox.TabIndex = 4;
+            // 
+            // EmailTextBox
+            // 
+            EmailTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            EmailTextBox.Location = new Point(9, 73);
+            EmailTextBox.Name = "EmailTextBox";
+            EmailTextBox.Size = new Size(180, 23);
+            EmailTextBox.TabIndex = 3;
+            // 
+            // label3
+            // 
+            label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            label3.AutoSize = true;
+            label3.Location = new Point(9, 110);
+            label3.Name = "label3";
+            label3.Size = new Size(57, 15);
+            label3.TabIndex = 2;
+            label3.Text = "Password";
+            // 
+            // label2
+            // 
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            label2.AutoSize = true;
+            label2.Location = new Point(9, 46);
+            label2.Name = "label2";
+            label2.Size = new Size(36, 15);
+            label2.TabIndex = 1;
+            label2.Text = "Email";
+            // 
+            // label1
+            // 
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label1.AutoSize = true;
+            label1.Location = new Point(85, 18);
+            label1.Name = "label1";
+            label1.Size = new Size(37, 15);
+            label1.TabIndex = 0;
+            label1.Text = "Login";
             // 
             // button1
             // 
-            button1.Location = new Point(9, 11);
+            button1.Location = new Point(9, 200);
             button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
+            button1.Size = new Size(113, 23);
+            button1.TabIndex = 8;
+            button1.Text = "Elfelejtett jelszó";
             button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
             // 
             // LoginForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
-            ClientSize = new Size(800, 450);
-            Controls.Add(panel2);
-            Controls.Add(panel1);
+            AutoScroll = true;
+            ClientSize = new Size(891, 521);
+            Controls.Add(FormContainer);
+            Controls.Add(LabelTitle);
+            Controls.Add(NavBtn2);
+            Controls.Add(AboutBtn);
+            Controls.Add(LoginBtn);
+            Controls.Add(RegisterBtn);
             Name = "LoginForm";
             Text = "Form1";
             Load += LoginForm_Load;
-            panel2.ResumeLayout(false);
+            FormContainer.ResumeLayout(false);
+            FormContainer.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
 
-        private Panel panel1;
-        private Panel panel2;
-        private Button button2;
+        private Button RegisterBtn;
+        private Button LoginBtn;
+        private Button AboutBtn;
+        private Button NavBtn2;
+        private Label LabelTitle;
+        private Panel FormContainer;
+        private Label label1;
+        private Label label3;
+        private Label label2;
+        private CheckBox checkBox1;
+        private Label label4;
+        private TextBox PasswordTextBox;
+        private TextBox EmailTextBox;
+        private Button SubmitBtn;
         private Button button1;
     }
 }
