@@ -34,6 +34,7 @@
             NavBtn2 = new Button();
             LabelTitle = new Label();
             FormContainer = new Panel();
+            button1 = new Button();
             SubmitBtn = new Button();
             checkBox1 = new CheckBox();
             label4 = new Label();
@@ -42,7 +43,6 @@
             label3 = new Label();
             label2 = new Label();
             label1 = new Label();
-            button1 = new Button();
             FormContainer.SuspendLayout();
             SuspendLayout();
             // 
@@ -98,6 +98,7 @@
             // 
             // FormContainer
             // 
+            FormContainer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             FormContainer.BorderStyle = BorderStyle.FixedSingle;
             FormContainer.Controls.Add(button1);
             FormContainer.Controls.Add(SubmitBtn);
@@ -110,15 +111,26 @@
             FormContainer.Controls.Add(label1);
             FormContainer.Location = new Point(101, 88);
             FormContainer.Name = "FormContainer";
-            FormContainer.Size = new Size(215, 270);
+            FormContainer.Size = new Size(215, 376);
             FormContainer.TabIndex = 6;
+            // 
+            // button1
+            // 
+            button1.Font = new Font("Segoe UI", 15F);
+            button1.Location = new Point(9, 253);
+            button1.Name = "button1";
+            button1.Size = new Size(180, 41);
+            button1.TabIndex = 8;
+            button1.Text = "Elfelejtett jelszó";
+            button1.UseVisualStyleBackColor = true;
             // 
             // SubmitBtn
             // 
             SubmitBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            SubmitBtn.Location = new Point(9, 229);
+            SubmitBtn.Font = new Font("Segoe UI", 15F);
+            SubmitBtn.Location = new Point(9, 317);
             SubmitBtn.Name = "SubmitBtn";
-            SubmitBtn.Size = new Size(57, 23);
+            SubmitBtn.Size = new Size(93, 40);
             SubmitBtn.TabIndex = 7;
             SubmitBtn.Text = "Login";
             SubmitBtn.UseVisualStyleBackColor = true;
@@ -127,7 +139,8 @@
             // 
             checkBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             checkBox1.AutoSize = true;
-            checkBox1.Location = new Point(107, 176);
+            checkBox1.Font = new Font("Segoe UI", 15F);
+            checkBox1.Location = new Point(154, 216);
             checkBox1.Name = "checkBox1";
             checkBox1.Size = new Size(15, 14);
             checkBox1.TabIndex = 6;
@@ -137,35 +150,39 @@
             // 
             label4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label4.AutoSize = true;
-            label4.Location = new Point(9, 175);
+            label4.Font = new Font("Segoe UI", 15F);
+            label4.Location = new Point(9, 208);
             label4.Name = "label4";
-            label4.Size = new Size(85, 15);
+            label4.Size = new Size(139, 28);
             label4.TabIndex = 5;
             label4.Text = "Remember Me";
             // 
             // PasswordTextBox
             // 
             PasswordTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            PasswordTextBox.Location = new Point(9, 139);
+            PasswordTextBox.Font = new Font("Segoe UI", 15F);
+            PasswordTextBox.Location = new Point(9, 154);
             PasswordTextBox.Name = "PasswordTextBox";
-            PasswordTextBox.Size = new Size(180, 23);
+            PasswordTextBox.Size = new Size(180, 34);
             PasswordTextBox.TabIndex = 4;
             // 
             // EmailTextBox
             // 
             EmailTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            EmailTextBox.Location = new Point(9, 73);
+            EmailTextBox.Font = new Font("Segoe UI", 15F);
+            EmailTextBox.Location = new Point(9, 76);
             EmailTextBox.Name = "EmailTextBox";
-            EmailTextBox.Size = new Size(180, 23);
+            EmailTextBox.Size = new Size(180, 34);
             EmailTextBox.TabIndex = 3;
             // 
             // label3
             // 
             label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label3.AutoSize = true;
-            label3.Location = new Point(9, 110);
+            label3.Font = new Font("Segoe UI", 15F);
+            label3.Location = new Point(9, 123);
             label3.Name = "label3";
-            label3.Size = new Size(57, 15);
+            label3.Size = new Size(93, 28);
             label3.TabIndex = 2;
             label3.Text = "Password";
             // 
@@ -173,9 +190,10 @@
             // 
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label2.AutoSize = true;
-            label2.Location = new Point(9, 46);
+            label2.Font = new Font("Segoe UI", 15F);
+            label2.Location = new Point(9, 40);
             label2.Name = "label2";
-            label2.Size = new Size(36, 15);
+            label2.Size = new Size(59, 28);
             label2.TabIndex = 1;
             label2.Text = "Email";
             // 
@@ -183,20 +201,12 @@
             // 
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
-            label1.Location = new Point(85, 18);
+            label1.Font = new Font("Segoe UI", 15F);
+            label1.Location = new Point(71, 11);
             label1.Name = "label1";
-            label1.Size = new Size(37, 15);
+            label1.Size = new Size(61, 28);
             label1.TabIndex = 0;
             label1.Text = "Login";
-            // 
-            // button1
-            // 
-            button1.Location = new Point(9, 200);
-            button1.Name = "button1";
-            button1.Size = new Size(113, 23);
-            button1.TabIndex = 8;
-            button1.Text = "Elfelejtett jelszó";
-            button1.UseVisualStyleBackColor = true;
             // 
             // LoginForm
             // 

@@ -103,6 +103,7 @@
             // 
             // FormContainer
             // 
+            FormContainer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             FormContainer.BorderStyle = BorderStyle.FixedSingle;
             FormContainer.Controls.Add(ProfilePictureBtn);
             FormContainer.Controls.Add(PhoneNumberTextBox);
@@ -119,15 +120,16 @@
             FormContainer.Controls.Add(label1);
             FormContainer.Location = new Point(98, 74);
             FormContainer.Name = "FormContainer";
-            FormContainer.Size = new Size(271, 362);
+            FormContainer.Size = new Size(271, 426);
             FormContainer.TabIndex = 11;
             // 
             // ProfilePictureBtn
             // 
             ProfilePictureBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            ProfilePictureBtn.Location = new Point(133, 309);
+            ProfilePictureBtn.Font = new Font("Segoe UI", 15F);
+            ProfilePictureBtn.Location = new Point(133, 328);
             ProfilePictureBtn.Name = "ProfilePictureBtn";
-            ProfilePictureBtn.Size = new Size(122, 31);
+            ProfilePictureBtn.Size = new Size(122, 76);
             ProfilePictureBtn.TabIndex = 14;
             ProfilePictureBtn.Text = "Profilkép hozzáadás";
             ProfilePictureBtn.UseVisualStyleBackColor = true;
@@ -136,63 +138,70 @@
             // PhoneNumberTextBox
             // 
             PhoneNumberTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            PhoneNumberTextBox.Location = new Point(9, 274);
+            PhoneNumberTextBox.Font = new Font("Segoe UI", 15F);
+            PhoneNumberTextBox.Location = new Point(9, 288);
             PhoneNumberTextBox.Name = "PhoneNumberTextBox";
-            PhoneNumberTextBox.Size = new Size(246, 23);
+            PhoneNumberTextBox.Size = new Size(246, 34);
             PhoneNumberTextBox.TabIndex = 13;
             // 
             // label7
             // 
             label7.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label7.AutoSize = true;
-            label7.Location = new Point(9, 245);
+            label7.Font = new Font("Segoe UI", 15F);
+            label7.Location = new Point(9, 255);
             label7.Name = "label7";
-            label7.Size = new Size(72, 15);
+            label7.Size = new Size(118, 28);
             label7.TabIndex = 12;
             label7.Text = "Telefonszám";
             // 
             // FirstNameTextBox
             // 
             FirstNameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
-            FirstNameTextBox.Location = new Point(146, 140);
+            FirstNameTextBox.Font = new Font("Segoe UI", 15F);
+            FirstNameTextBox.Location = new Point(161, 141);
             FirstNameTextBox.Name = "FirstNameTextBox";
-            FirstNameTextBox.Size = new Size(94, 23);
+            FirstNameTextBox.Size = new Size(94, 34);
             FirstNameTextBox.TabIndex = 11;
             // 
             // label6
             // 
             label6.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             label6.AutoSize = true;
-            label6.Location = new Point(146, 110);
+            label6.Font = new Font("Segoe UI", 15F);
+            label6.Location = new Point(149, 110);
             label6.Name = "label6";
-            label6.Size = new Size(63, 15);
+            label6.Size = new Size(106, 28);
             label6.TabIndex = 10;
             label6.Text = "Keresztnév";
             // 
             // LastNameTextBox
             // 
             LastNameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            LastNameTextBox.Location = new Point(9, 140);
+            LastNameTextBox.Font = new Font("Segoe UI", 15F);
+            LastNameTextBox.Location = new Point(9, 141);
             LastNameTextBox.Name = "LastNameTextBox";
-            LastNameTextBox.Size = new Size(94, 23);
+            LastNameTextBox.Size = new Size(94, 34);
             LastNameTextBox.TabIndex = 9;
             // 
             // label5
             // 
             label5.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 15F);
             label5.Location = new Point(9, 110);
             label5.Name = "label5";
-            label5.Size = new Size(65, 15);
+            label5.Size = new Size(110, 28);
             label5.TabIndex = 8;
             label5.Text = "Vezetéknév";
             // 
             // SubmitBtn
             // 
             SubmitBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            SubmitBtn.Location = new Point(9, 309);
+            SubmitBtn.Font = new Font("Segoe UI", 15F);
+            SubmitBtn.Location = new Point(9, 358);
             SubmitBtn.Name = "SubmitBtn";
-            SubmitBtn.Size = new Size(75, 31);
+            SubmitBtn.Size = new Size(94, 46);
             SubmitBtn.TabIndex = 7;
             SubmitBtn.Text = "Register";
             SubmitBtn.UseVisualStyleBackColor = true;
@@ -200,26 +209,29 @@
             // PasswordTextBox
             // 
             PasswordTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            PasswordTextBox.Font = new Font("Segoe UI", 15F);
             PasswordTextBox.Location = new Point(9, 207);
             PasswordTextBox.Name = "PasswordTextBox";
-            PasswordTextBox.Size = new Size(246, 23);
+            PasswordTextBox.Size = new Size(246, 34);
             PasswordTextBox.TabIndex = 4;
             // 
             // EmailTextBox
             // 
             EmailTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            EmailTextBox.Font = new Font("Segoe UI", 15F);
             EmailTextBox.Location = new Point(9, 73);
             EmailTextBox.Name = "EmailTextBox";
-            EmailTextBox.Size = new Size(246, 23);
+            EmailTextBox.Size = new Size(246, 34);
             EmailTextBox.TabIndex = 3;
             // 
             // label3
             // 
             label3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label3.AutoSize = true;
-            label3.Location = new Point(9, 180);
+            label3.Font = new Font("Segoe UI", 15F);
+            label3.Location = new Point(9, 176);
             label3.Name = "label3";
-            label3.Size = new Size(57, 15);
+            label3.Size = new Size(93, 28);
             label3.TabIndex = 2;
             label3.Text = "Password";
             // 
@@ -227,9 +239,10 @@
             // 
             label2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             label2.AutoSize = true;
-            label2.Location = new Point(9, 46);
+            label2.Font = new Font("Segoe UI", 15F);
+            label2.Location = new Point(9, 42);
             label2.Name = "label2";
-            label2.Size = new Size(36, 15);
+            label2.Size = new Size(59, 28);
             label2.TabIndex = 1;
             label2.Text = "Email";
             // 
@@ -237,9 +250,10 @@
             // 
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
-            label1.Location = new Point(100, 14);
+            label1.Font = new Font("Segoe UI", 15F);
+            label1.Location = new Point(86, 9);
             label1.Name = "label1";
-            label1.Size = new Size(49, 15);
+            label1.Size = new Size(82, 28);
             label1.TabIndex = 0;
             label1.Text = "Register";
             // 
