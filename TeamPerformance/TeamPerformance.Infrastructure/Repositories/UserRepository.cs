@@ -10,7 +10,7 @@ namespace TeamPerformance.Infrastructure.Repositories
 {
     public class UserRepository
     {
-        public static void CreateUser(MySqlConnection DataBaseConnection, User user)
+        public void CreateUser(MySqlConnection DataBaseConnection, User user)
         {
             
             
@@ -48,7 +48,7 @@ namespace TeamPerformance.Infrastructure.Repositories
             }
 
         }
-        public static User GetUserByEmail(MySqlConnection DataBaseConnection, string Email)
+        public User GetUserByEmail(MySqlConnection DataBaseConnection, string Email)
         {
             using (var cmd = new MySqlCommand())
             {
@@ -77,7 +77,7 @@ namespace TeamPerformance.Infrastructure.Repositories
                 }
             }
         }
-        public static bool EmailExists(MySqlConnection DataBaseConnection, string Email)
+        public bool EmailExists(MySqlConnection DataBaseConnection, string Email)
         {
             using (var cmd = new MySqlCommand())
             {
@@ -88,7 +88,7 @@ namespace TeamPerformance.Infrastructure.Repositories
                 return count > 0;
             }
         }
-        public static void VerifyEmail(MySqlConnection DataBaseConnection, User user)
+        public void VerifyEmail(MySqlConnection DataBaseConnection, User user)
         {
             try
             {
@@ -111,9 +111,10 @@ namespace TeamPerformance.Infrastructure.Repositories
                 throw;
             }
         }
-        public static void UpdatePassword(MySqlConnection DataBaseConnection, string NewPassword,string UserEmail)
+        public void UpdatePassword(MySqlConnection DataBaseConnection, string NewPassword,string UserEmail)
         {
-            string NewPasswordHash = PasswordHasher.HashPassword(NewPassword);
+            PasswordHasher passwordHasher = new PasswordHasher();
+            string NewPasswordHash = passwordHasher.HashPassword(NewPassword);
             try
             {
                 using (MySqlCommand cmd = new MySqlCommand())

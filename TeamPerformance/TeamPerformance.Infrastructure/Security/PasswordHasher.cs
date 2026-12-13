@@ -11,14 +11,14 @@ namespace TeamPerformance.Infrastructure.Security
         private static int iterations = 600000;
         private static int HashSize = 32;
         private static byte[] RandomDataSalt = DataSalt.GetRandomDataSalt;
-        public static string HashPassword(string Password)
+        public string HashPassword(string Password)
         {
             
             
             byte[] Hash = Rfc2898DeriveBytes.Pbkdf2(Password, RandomDataSalt, iterations, HashAlgorithmName.SHA256, HashSize);
             return $"{Convert.ToBase64String(Hash)}";
         }
-        public static bool VerifyPasswordHash(string Password,string PasswordHash)
+        public bool VerifyPasswordHash(string Password,string PasswordHash)
         {
             var Hash = PasswordHash;
             if (!int.TryParse(Hash,out int Iterations) || Iterations < 1 || Iterations > 2000000)
