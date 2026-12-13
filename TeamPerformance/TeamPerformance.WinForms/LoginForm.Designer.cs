@@ -134,6 +134,7 @@
             SubmitBtn.TabIndex = 7;
             SubmitBtn.Text = "Login";
             SubmitBtn.UseVisualStyleBackColor = true;
+            SubmitBtn.Click += SubmitBtn_Click;
             // 
             // checkBox1
             // 

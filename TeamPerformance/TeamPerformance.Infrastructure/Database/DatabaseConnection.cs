@@ -8,23 +8,22 @@ namespace TeamPerformance.Infrastructure.Database
 {
     public class DatabaseConnection
     {
-        public static MySqlConnection DataBaseConnection()
+        public MySqlConnection dataBaseConnection()
         {
-            string ConnectionString = "server=localhost;user=root;database=TeamPerformance;port=3306;password=;";
-            using (var conn = new MySqlConnection(ConnectionString))
-            {
-                conn.Open();
+            string ConnectionString = "server=localhost;user=root;database=teamperformance;port=3306;password=;";
+            var conn = new MySqlConnection(ConnectionString);
+            
                 return conn; 
-            }
+            
         }
-        public static void CreateDataBase(MySqlConnection DataBaseConnection)
+        public void CreateDataBase(MySqlConnection DataBaseConnection)
         {
             using (var CreateConn = new MySqlConnection("server=localhost;user=root;port=3306;password=;"))
             {
                 using (var cmd = new MySqlCommand())
                 {
                     cmd.Connection = CreateConn;
-                    cmd.CommandText = @"CREATE DATABASE IF NOT EXISTS TeamPerformance";
+                    cmd.CommandText = @"CREATE DATABASE IF NOT EXISTS teamperformance";
                     cmd.ExecuteNonQuery();
                 }
             }

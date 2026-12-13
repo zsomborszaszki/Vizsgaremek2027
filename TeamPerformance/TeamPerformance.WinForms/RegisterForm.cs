@@ -46,5 +46,10 @@ namespace TeamPerformance.WinForms
                 string imagePath = ProfilePictureFileDialog.FileName;
             }
         }
+
+        private void SubmitBtn_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

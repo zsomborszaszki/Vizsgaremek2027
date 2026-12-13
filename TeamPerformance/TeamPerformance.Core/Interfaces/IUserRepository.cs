@@ -11,6 +11,6 @@ namespace TeamPerformance.Core.Interfaces
         User? GetUserByEmail(MySqlConnection connection, string email);
         void CreateUser(MySqlConnection connection, User user);
         bool EmailExists(MySqlConnection connection, string email);
-        void UpdatePassword(MySqlConnection connection, string password, User user);
+        void UpdatePassword(MySqlConnection connection, string password, string UserEmail);
     }
 }

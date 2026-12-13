@@ -204,6 +204,7 @@
             SubmitBtn.TabIndex = 7;
             SubmitBtn.Text = "Register";
             SubmitBtn.UseVisualStyleBackColor = true;
+            SubmitBtn.Click += SubmitBtn_Click;
             // 
             // PasswordTextBox
             // 

@@ -1,14 +1,16 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
+using TeamPerformance.Core.Interfaces;
 using TeamPerformance.Core.Models;
 using TeamPerformance.Infrastructure.Security;
 
 
 namespace TeamPerformance.Infrastructure.Repositories
 {
-    public class UserRepository
+    public class UserRepository : IUserRepository
     {
         public void CreateUser(MySqlConnection DataBaseConnection, User user)
         {
@@ -16,29 +18,33 @@ namespace TeamPerformance.Infrastructure.Repositories
             
             try
             {
-                using (var cmd = new MySqlCommand())
+                using (DataBaseConnection)
                 {
-                    cmd.Connection = DataBaseConnection;
-                    cmd.CommandText = @"INSERT INTO user(firstname,lastname,email,
-                                                    is_email_verified,password_hash,
-                                                    telephone_number,created_at) 
-
-                                                VALUES(@firstname,@lastname,@email,
-                                                                @is_email_verified,@password_hash,
-                                                                @telephone_number,@created_at)";
-                    cmd.Parameters.AddWithValue("firstname", user.FirstName);
-                    cmd.Parameters.AddWithValue("lastname", user.LastName);
-                    cmd.Parameters.AddWithValue("email", user.Email);
-                    cmd.Parameters.AddWithValue("is_email_verified", false);
-                    cmd.Parameters.AddWithValue("password_hash", user.PasswordHash);
-                    cmd.Parameters.AddWithValue("telephone_number", user.PhoneNumber);
-                    cmd.Parameters.AddWithValue("created_at", user.CreatedAt);
-                    int RowsAffected = cmd.ExecuteNonQuery();
-                    if (RowsAffected == 0)
+                    DataBaseConnection.Open();
+                    using (var cmd = new MySqlCommand())
                     {
-                        Console.WriteLine("A user létrehozása nem ment végbe!");
+                        cmd.Connection = DataBaseConnection;
+                        cmd.CommandText = @"INSERT INTO user(firstname,lastname,email,
+                                                        is_email_verified,password_hash,
+                                                        telephone_number,created_at) 
+
+                                                    VALUES(@firstname,@lastname,@email,
+                                                                    @is_email_verified,@password_hash,
+                                                                    @telephone_number,@created_at)";
+                        cmd.Parameters.AddWithValue("firstname", user.Firstname);
+                        cmd.Parameters.AddWithValue("lastname", user.Lastname);
+                        cmd.Parameters.AddWithValue("email", user.Email);
+                        cmd.Parameters.AddWithValue("is_email_verified", false);
+                        cmd.Parameters.AddWithValue("password_hash", user.PasswordHash);
+                        cmd.Parameters.AddWithValue("telephone_number", user.PhoneNumber);
+                        cmd.Parameters.AddWithValue("created_at", user.CreatedAt);
+                        int RowsAffected = cmd.ExecuteNonQuery();
+                        if (RowsAffected == 0)
+                        {
+                            Console.WriteLine("A user létrehozása nem ment végbe!");
+                        }
+                        cmd.Parameters.Clear();
                     }
-                    cmd.Parameters.Clear();
                 }
             }
             catch (Exception)
@@ -50,29 +56,38 @@ namespace TeamPerformance.Infrastructure.Repositories
         }
         public User GetUserByEmail(MySqlConnection DataBaseConnection, string Email)
         {
-            using (var cmd = new MySqlCommand())
+            using (DataBaseConnection)
             {
-                cmd.Connection = DataBaseConnection;
-                cmd.CommandText = @"SELECT * FROM user WHERE email=@email";
-                cmd.Parameters.AddWithValue("email", Email);
-                using (var reader = cmd.ExecuteReader())
+                DataBaseConnection.Open();
+                using (var cmd = new MySqlCommand())
                 {
-                    if (reader.Read())
+                    cmd.Connection = DataBaseConnection;
+                    cmd.CommandText = @"SELECT * FROM user WHERE email=@email";
+                    cmd.Parameters.AddWithValue("email", Email);
+                    using (var reader = cmd.ExecuteReader())
                     {
-                        int Id = reader.GetInt32("id");
-                        string FirstName = reader.GetString("firstname");
-                        string LastName = reader.GetString("lastname");
-                        string EmailAddress = reader.GetString("email");
-                        bool IsEmailVerified = reader.GetBoolean("is_email_verified");
-                        string PasswordHash = reader.GetString("password_hash");
-                        string PhoneNumber = reader.GetString("telephone_number");
-                        DateOnly CreatedAt = DateOnly.FromDateTime(reader.GetDateTime("created_at"));
-                        User user = new User(Id, FirstName, LastName, EmailAddress, IsEmailVerified, PasswordHash, PhoneNumber, CreatedAt);
-                        return user;
-                    }
-                    else
-                    {
-                        return null;
+                        if (reader.Read())
+                        {
+                            int Id = reader.GetInt32("id");
+                            string FirstName = reader.GetString("firstname");
+                            string LastName = reader.GetString("lastname");
+                            string EmailAddress = reader.GetString("email");
+                            bool IsEmailVerified = reader.GetBoolean("is_email_verified");
+                            string PasswordHash = reader.GetString("password_hash");
+                            string PhoneNumber = reader.GetString("telephone_number");
+                            DateTime.TryParse(reader.GetMySqlDateTime("created_at").ToString(),CultureInfo.InvariantCulture, out DateTime dateTime);
+                            DateOnly CreatedAt = DateOnly.FromDateTime(dateTime);
+                            User user = new User(FirstName, LastName, EmailAddress, PasswordHash, PhoneNumber, CreatedAt);
+                            if (IsEmailVerified)
+                            {
+                                user.IsEmailVerified = true;
+                            }
+                            return user;
+                        }
+                        else
+                        {
+                            return null;
+                        }
                     }
                 }
             }

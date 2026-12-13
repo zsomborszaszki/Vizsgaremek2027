@@ -1,9 +1,22 @@
+using MySql.Data.MySqlClient;
 using System.Reflection.Emit;
+using TeamPerformance.Core.Interfaces;
+using TeamPerformance.Core.Services;
+using TeamPerformance.Core.Validators;
+using TeamPerformance.Infrastructure.Database;
+using TeamPerformance.Infrastructure.Repositories;
+using TeamPerformance.Infrastructure.Security;
+using TeamPerformance.WinForms;
 
 namespace TeamPerformance.WinForms
 {
     public partial class LoginForm : Form
     {
+        static DatabaseConnection databaseConnection= new DatabaseConnection();
+        static IUserRepository userRepository = new UserRepository();
+        static IPasswordHasher passwordHasher = new PasswordHasher();
+        static UserValidator validator = new UserValidator();
+        static LoginService loginService = new LoginService(userRepository, passwordHasher, validator);
         public LoginForm()
         {
             InitializeComponent();
@@ -13,7 +26,7 @@ namespace TeamPerformance.WinForms
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
-
+            //userRepository.CreateUser(databaseConnection.dataBaseConnection(),new Core.Models.User("asd","asd2","pelda@pelda.com",passwordHasher.HashPassword("almafa1234"),"36202487741",DateOnly.FromDateTime(DateTime.Now)));
         }
 
         private void Positioning()
@@ -27,10 +40,16 @@ namespace TeamPerformance.WinForms
             RegisterForm regForm = new RegisterForm();
             regForm.TopLevel = false;
             regForm.FormBorderStyle = FormBorderStyle.None;
-            regForm.Dock = DockStyle.Fill;                  
+            regForm.Dock = DockStyle.Fill;
             this.Controls.Clear();
             this.Controls.Add(regForm);
             regForm.Show();
+        }
+
+        private void SubmitBtn_Click(object sender, EventArgs e)
+        {
+            MySqlConnection connection = databaseConnection.dataBaseConnection();
+            MessageBox.Show(loginService.Login(connection,EmailTextBox.Text,PasswordTextBox.Text).ToString());
         }
     }
 }
