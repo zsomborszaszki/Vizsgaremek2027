@@ -57,7 +57,7 @@
             LabelTitle.Font = new Font("Segoe UI", 16F);
             LabelTitle.Location = new Point(300, 9);
             LabelTitle.Name = "LabelTitle";
-            LabelTitle.Size = new Size(293, 119);
+            LabelTitle.Size = new Size(188, 119);
             LabelTitle.TabIndex = 10;
             LabelTitle.Text = "TeamPerformance";
             LabelTitle.TextAlign = ContentAlignment.TopCenter;
@@ -83,7 +83,7 @@
             // LoginBtn
             // 
             LoginBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            LoginBtn.Location = new Point(714, 12);
+            LoginBtn.Location = new Point(609, 12);
             LoginBtn.Name = "LoginBtn";
             LoginBtn.Size = new Size(75, 23);
             LoginBtn.TabIndex = 7;
@@ -94,7 +94,7 @@
             // RegisterBtn
             // 
             RegisterBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            RegisterBtn.Location = new Point(812, 12);
+            RegisterBtn.Location = new Point(707, 12);
             RegisterBtn.Name = "RegisterBtn";
             RegisterBtn.Size = new Size(75, 23);
             RegisterBtn.TabIndex = 6;
@@ -103,7 +103,6 @@
             // 
             // FormContainer
             // 
-            FormContainer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             FormContainer.BorderStyle = BorderStyle.FixedSingle;
             FormContainer.Controls.Add(ProfilePictureBtn);
             FormContainer.Controls.Add(PhoneNumberTextBox);
@@ -159,9 +158,9 @@
             // 
             FirstNameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             FirstNameTextBox.Font = new Font("Segoe UI", 9F);
-            FirstNameTextBox.Location = new Point(161, 141);
+            FirstNameTextBox.Location = new Point(149, 141);
             FirstNameTextBox.Name = "FirstNameTextBox";
-            FirstNameTextBox.Size = new Size(94, 23);
+            FirstNameTextBox.Size = new Size(106, 23);
             FirstNameTextBox.TabIndex = 11;
             // 
             // label6
@@ -261,13 +260,15 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(903, 545);
+            AutoScroll = true;
+            ClientSize = new Size(798, 514);
             Controls.Add(FormContainer);
             Controls.Add(LabelTitle);
             Controls.Add(NavBtn2);
             Controls.Add(AboutBtn);
             Controls.Add(LoginBtn);
             Controls.Add(RegisterBtn);
+            MinimumSize = new Size(814, 553);
             Name = "RegisterForm";
             Text = "RegisterForm";
             FormContainer.ResumeLayout(false);

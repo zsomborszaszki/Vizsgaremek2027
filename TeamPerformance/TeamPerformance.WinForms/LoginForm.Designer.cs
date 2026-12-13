@@ -49,9 +49,9 @@
             // RegisterBtn
             // 
             RegisterBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            RegisterBtn.Location = new Point(780, 12);
+            RegisterBtn.Location = new Point(729, 12);
             RegisterBtn.Name = "RegisterBtn";
-            RegisterBtn.Size = new Size(75, 23);
+            RegisterBtn.Size = new Size(59, 25);
             RegisterBtn.TabIndex = 1;
             RegisterBtn.Text = "Register";
             RegisterBtn.UseVisualStyleBackColor = true;
@@ -60,18 +60,19 @@
             // LoginBtn
             // 
             LoginBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            LoginBtn.Location = new Point(682, 12);
+            LoginBtn.Location = new Point(643, 12);
             LoginBtn.Name = "LoginBtn";
-            LoginBtn.Size = new Size(75, 23);
+            LoginBtn.Size = new Size(47, 25);
             LoginBtn.TabIndex = 2;
             LoginBtn.Text = "Login";
             LoginBtn.UseVisualStyleBackColor = true;
             // 
             // AboutBtn
             // 
+            AboutBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             AboutBtn.Location = new Point(33, 12);
             AboutBtn.Name = "AboutBtn";
-            AboutBtn.Size = new Size(75, 23);
+            AboutBtn.Size = new Size(66, 25);
             AboutBtn.TabIndex = 3;
             AboutBtn.Text = "About Us";
             AboutBtn.UseVisualStyleBackColor = true;
@@ -80,7 +81,7 @@
             // 
             NavBtn2.Location = new Point(129, 12);
             NavBtn2.Name = "NavBtn2";
-            NavBtn2.Size = new Size(75, 23);
+            NavBtn2.Size = new Size(56, 25);
             NavBtn2.TabIndex = 4;
             NavBtn2.Text = "NavBtn";
             NavBtn2.UseVisualStyleBackColor = true;
@@ -91,14 +92,13 @@
             LabelTitle.Font = new Font("Segoe UI", 16F);
             LabelTitle.Location = new Point(301, 9);
             LabelTitle.Name = "LabelTitle";
-            LabelTitle.Size = new Size(260, 119);
+            LabelTitle.Size = new Size(188, 30);
             LabelTitle.TabIndex = 5;
             LabelTitle.Text = "TeamPerformance";
             LabelTitle.TextAlign = ContentAlignment.TopCenter;
             // 
             // FormContainer
             // 
-            FormContainer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             FormContainer.BorderStyle = BorderStyle.FixedSingle;
             FormContainer.Controls.Add(button1);
             FormContainer.Controls.Add(SubmitBtn);
@@ -213,13 +213,15 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            ClientSize = new Size(891, 521);
+            AutoSize = true;
+            ClientSize = new Size(824, 487);
             Controls.Add(FormContainer);
             Controls.Add(LabelTitle);
             Controls.Add(NavBtn2);
             Controls.Add(AboutBtn);
             Controls.Add(LoginBtn);
             Controls.Add(RegisterBtn);
+            MinimumSize = new Size(840, 526);
             Name = "LoginForm";
             Text = "Form1";
             Load += LoginForm_Load;
