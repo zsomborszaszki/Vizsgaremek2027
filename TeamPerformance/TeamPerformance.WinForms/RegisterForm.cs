@@ -1,15 +1,21 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using TeamPerformance.Core.Interfaces;
+using TeamPerformance.Infrastructure.Database;
+using TeamPerformance.Infrastructure.Repositories;
 
 namespace TeamPerformance.WinForms
 {
     public partial class RegisterForm : Form
     {
+        static IUserRepository userRepository = new UserRepository();
+        static DatabaseConnection databaseConnection = new DatabaseConnection();
         public RegisterForm()
         {
             InitializeComponent();
@@ -49,7 +55,8 @@ namespace TeamPerformance.WinForms
 
         private void SubmitBtn_Click(object sender, EventArgs e)
         {
-
+            MySqlConnection connection = databaseConnection.dataBaseConnection();
+            userRepository.CreateUser(connection,new Core.Models.User(FirstNameTextBox.Text,LastNameTextBox.Text,EmailTextBox.Text,PasswordTextBox.Text,PhoneNumberTextBox.Text, DateOnly.FromDateTime(DateTime.Now)));
         }
     }
 }
