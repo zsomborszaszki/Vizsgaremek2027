@@ -29,7 +29,7 @@ namespace TeamPerformance.Core.Models
         public DateOnly EmailVerificationExpiresAt { get { return emailVerificationExpiresAt; } set { emailVerificationExpiresAt = value; } }
         
         public User(string firstname, string lastname, string email, string passwordHash, string phoneNumber, DateOnly createdAt) 
-        {
+        {   
             this.firstname = firstname;
             this.lastname = lastname;
             this.email = email;
