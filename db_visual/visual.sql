@@ -16,7 +16,7 @@ CREATE TABLE `user` (
   `email_verification_token` VARCHAR(255) NULL UNIQUE,
   `password_reset_token` VARCHAR(255) NULL UNIQUE,
   `email_verification_expires_at` DATETIME NULL,
-  `password_reset_expires_at` DATETIME NULL
+  `password_reset_expires_at` DATETIME NULL,
   `password_hash` VARCHAR(255) NOT NULL,
   `profile_pic` INTEGER NULL,
   `telephone_number` VARCHAR(255) NULL,

@@ -1,3 +1,10 @@
+using TeamPerformance.Core;
+using TeamPerformance.Core.Interfaces;
+using TeamPerformance.Core.Services;
+using TeamPerformance.Core.Validators;
+using TeamPerformance.Infrastructure.Repositories;
+using TeamPerformance.Infrastructure.Security;
+
 namespace TeamPerformance.WinForms
 {
     internal static class Program
