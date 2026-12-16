@@ -11,6 +11,7 @@ namespace TeamPerformance.Core.Services
 
         private readonly IUserRepository _userRepository;
         private readonly IEmailSender _emailSender;
+        private IEmailSender _smtpEmailSender = new SmtpEmailSender();
         
         public EmailVerificationService(IUserRepository userRepository, IEmailSender emailSender)
         {
@@ -31,7 +32,7 @@ namespace TeamPerformance.Core.Services
             return string.Join("", nums);
         }
 
-        public bool SendVerificationEmail(MySqlConnection connection, string email)
+        public async Task<bool> SendVerificationEmail(MySqlConnection connection, string email)
         {
             try
             {
@@ -41,7 +42,7 @@ namespace TeamPerformance.Core.Services
 
                 _userRepository.SendToken(connection, email, token, expirationTime);
             
-                _emailSender.SendEmail(email, subject, token);
+                await _emailSender.SendEmail(email, subject, token);
                 
                 return true; 
             }
@@ -58,13 +59,17 @@ namespace TeamPerformance.Core.Services
             Failed
         }
 
-        public VerificationResults VerifyEmail(MySqlConnection connection, string email, string token)
+        public VerificationResults VerifyEmailService(MySqlConnection connection, string email, string token)
         {
             var dbToken = _userRepository.GetTokenByEmail(connection, email);
-
-            if (dbToken == token)
+            var dbExpiration = _userRepository.GetExpirationByEmail(connection, email);
+            
+            
+            if (dbToken.Trim() == token.Trim() &&
+                dbExpiration.Value >= DateOnly.FromDateTime(DateTime.Now))
             {
-                return   VerificationResults.Success;
+                _userRepository.VerifyEmail(connection, email);
+                return VerificationResults.Success;
             }
             else
             {

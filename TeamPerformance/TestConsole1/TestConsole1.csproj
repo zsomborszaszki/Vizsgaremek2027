@@ -9,6 +9,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\TeamPerformance.Core\TeamPerformance.Core.csproj" />
+      <ProjectReference Include="..\TeamPerformance.Infrastructure\TeamPerformance.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>

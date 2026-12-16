@@ -27,7 +27,55 @@ public class SmtpEmailSender : IEmailSender
 
         message.Subject = subject;
         
-        message.Body = new TextPart("plain"){ Text = "Your verification code is: "+token};
+        string htmlBody = $@"
+            <!DOCTYPE html>
+            <html lang='hu'>
+            <head>
+                <meta charset='UTF-8'>
+            </head>
+            <body style='margin: 0; padding: 40px 20px; font-family: Arial, sans-serif; background-color: #f5f5f5;'>
+
+                <div style='max-width: 500px; margin: auto; padding: 35px;
+                            background-color: white; text-align: center;
+                            border-radius: 8px;'>
+
+                    <h2 style='color: #333; font-weight: normal;'>
+                        Email-cím megerősítése
+                    </h2>
+
+                    <p style='color: #666; font-size: 15px;'>
+                        A regisztráció befejezéséhez használd az alábbi megerősítő kódot:
+                    </p>
+
+                    <div style='margin: 30px 0; padding: 20px;
+                                background-color: #f5f5f5; border-radius: 6px;'>
+
+                        <span style='font-size: 32px; font-weight: bold;
+                                     letter-spacing: 8px; color: #222;'>
+                            {token}
+                        </span>
+
+                    </div>
+
+                    <p style='color: #888; font-size: 13px;'>
+                        A kód 15 percig érvényes.
+                    </p>
+
+                    <p style='color: #aaa; font-size: 12px; margin-top: 25px;'>
+                        Ha nem te kezdeményezted a regisztrációt, hagyd figyelmen kívül ezt az emailt.
+                    </p>
+
+                </div>
+
+            </body>
+            </html>";
+        
+        var bodyBuilder = new BodyBuilder
+        {
+            HtmlBody = htmlBody
+        };
+
+        message.Body = bodyBuilder.ToMessageBody();
 
         using var smtp = new SmtpClient();
         

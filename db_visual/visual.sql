@@ -20,7 +20,7 @@ CREATE TABLE `user` (
   `password_hash` VARCHAR(255) NOT NULL,
   `profile_pic` INTEGER NULL,
   `telephone_number` VARCHAR(255) NULL,
-  `created_at` DATETIME NULL
+  `created_at` DATE NULL
 );
 
 CREATE TABLE `leagues` (
@@ -57,7 +57,7 @@ CREATE TABLE `team` (
   `city` VARCHAR(255) NULL,
   `age_group_id` INTEGER NULL,
   `sport_id` INTEGER NULL,
-  `created_at` DATETIME NULL,
+  `created_at` DATE NULL,
   `team_status_id` INTEGER NULL
 );
 
@@ -90,7 +90,7 @@ CREATE TABLE `team_invitations` (
   `role_id` INTEGER NULL,
   `invited_by_user_id` INTEGER NULL,
   `invitation_status_id` INTEGER NULL,
-  `created_at` DATETIME NULL
+  `created_at` DATE NULL
 );
 
 CREATE TABLE `players` (
@@ -197,7 +197,7 @@ CREATE TABLE `individual_trainings` (
   `status` VARCHAR(255) NULL,
   `team_players_id` INTEGER NULL,
   `training_type_id` INTEGER NULL,
-  `created_at` DATETIME NULL,
+  `created_at` DATE NULL,
   `deadline` DATETIME NULL
 );
 
@@ -308,7 +308,7 @@ CREATE TABLE `calendar_status` (
 CREATE TABLE `calendar_export` (
   `id` INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `calendar_status_id` INTEGER NULL,
-  `created_at` DATETIME NULL
+  `created_at` DATE NULL
 );
 
 CREATE TABLE `calendar_export_event` (
