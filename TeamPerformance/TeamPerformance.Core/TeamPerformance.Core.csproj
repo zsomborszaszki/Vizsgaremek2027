@@ -5,8 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-
+  
   <ItemGroup>
+    <PackageReference Include="MailKit" Version="5.1.0" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
 

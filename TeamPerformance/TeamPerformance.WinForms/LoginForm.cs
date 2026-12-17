@@ -48,7 +48,7 @@ namespace TeamPerformance.WinForms
 
         private void SubmitBtn_Click(object sender, EventArgs e)
         {
-            MySqlConnection connection = databaseConnection.dataBaseConnection();
+            MySqlConnection connection = databaseConnection.DataBaseConnection();
             MessageBox.Show(loginService.Login(connection,EmailTextBox.Text,PasswordTextBox.Text).ToString());
         }
     }

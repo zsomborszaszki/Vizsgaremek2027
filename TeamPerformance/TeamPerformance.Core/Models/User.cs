@@ -15,7 +15,7 @@ namespace TeamPerformance.Core.Models
         private string phoneNumber;
         private DateOnly createdAt;
         private string emailVerificationToken;
-        private DateOnly emailVerificationExpiresAt;
+        private DateTime emailVerificationExpiresAt;
 
         public int Id {  get { return id; } set { id = value; } }
         public string Firstname { get { return firstname; } set { firstname = value; } }
@@ -26,10 +26,10 @@ namespace TeamPerformance.Core.Models
         public string PhoneNumber { get { return phoneNumber; } set { phoneNumber = value; } }
         public DateOnly CreatedAt { get { return createdAt; } set { createdAt = value; } }
         public string EmailVerificationToken { get { return emailVerificationToken; } set { emailVerificationToken = value; } }
-        public DateOnly EmailVerificationExpiresAt { get { return emailVerificationExpiresAt; } set { emailVerificationExpiresAt = value; } }
+        public DateTime EmailVerificationExpiresAt { get { return emailVerificationExpiresAt; } set { emailVerificationExpiresAt = value; } }
         
         public User(string firstname, string lastname, string email, string passwordHash, string phoneNumber, DateOnly createdAt) 
-        {
+        {   
             this.firstname = firstname;
             this.lastname = lastname;
             this.email = email;

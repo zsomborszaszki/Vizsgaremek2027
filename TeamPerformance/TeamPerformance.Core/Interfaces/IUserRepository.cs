@@ -12,5 +12,9 @@ namespace TeamPerformance.Core.Interfaces
         void CreateUser(MySqlConnection connection, User user);
         bool EmailExists(MySqlConnection connection, string email);
         void UpdatePassword(MySqlConnection connection, string password, string UserEmail);
+        void SendToken(MySqlConnection connection, string email, string token, DateTime expiration);
+        string GetTokenByEmail(MySqlConnection connection, string email);
+        DateOnly? GetExpirationByEmail(MySqlConnection connection, string email);
+        void VerifyEmail(MySqlConnection connection, string email);
     }
 }
