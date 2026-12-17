@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using TeamPerformance.Core.Interfaces;
 using TeamPerformance.Infrastructure.Database;
 using TeamPerformance.Infrastructure.Repositories;
+using TeamPerformance.Infrastructure.Security;
 
 namespace TeamPerformance.WinForms
 {
@@ -16,6 +17,7 @@ namespace TeamPerformance.WinForms
     {
         static IUserRepository userRepository = new UserRepository();
         static DatabaseConnection databaseConnection = new DatabaseConnection();
+        static IPasswordHasher passwordHasher = new PasswordHasher();
         public RegisterForm()
         {
             InitializeComponent();
@@ -55,8 +57,8 @@ namespace TeamPerformance.WinForms
 
         private void SubmitBtn_Click(object sender, EventArgs e)
         {
-            MySqlConnection connection = databaseConnection.dataBaseConnection();
-            userRepository.CreateUser(connection,new Core.Models.User(FirstNameTextBox.Text,LastNameTextBox.Text,EmailTextBox.Text,PasswordTextBox.Text,PhoneNumberTextBox.Text, DateOnly.FromDateTime(DateTime.Now)));
+            MySqlConnection connection = databaseConnection.DataBaseConnection();
+            userRepository.CreateUser(connection,new Core.Models.User(FirstNameTextBox.Text,LastNameTextBox.Text,EmailTextBox.Text, passwordHasher.HashPassword(PasswordTextBox.Text),PhoneNumberTextBox.Text, DateOnly.FromDateTime(DateTime.Now)));
         }
     }
 }

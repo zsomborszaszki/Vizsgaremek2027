@@ -269,9 +269,12 @@
             Controls.Add(AboutBtn);
             Controls.Add(LoginBtn);
             Controls.Add(RegisterBtn);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             MinimumSize = new Size(814, 553);
             Name = "RegisterForm";
             Text = "RegisterForm";
+            WindowState = FormWindowState.Maximized;
             FormContainer.ResumeLayout(false);
             FormContainer.PerformLayout();
             ResumeLayout(false);

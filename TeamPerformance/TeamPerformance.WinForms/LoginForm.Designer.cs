@@ -220,9 +220,12 @@
             Controls.Add(AboutBtn);
             Controls.Add(LoginBtn);
             Controls.Add(RegisterBtn);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             MinimumSize = new Size(840, 534);
             Name = "LoginForm";
             Text = "Form1";
+            WindowState = FormWindowState.Maximized;
             Load += LoginForm_Load;
             FormContainer.ResumeLayout(false);
             FormContainer.PerformLayout();

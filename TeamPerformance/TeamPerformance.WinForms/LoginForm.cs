@@ -45,11 +45,22 @@ namespace TeamPerformance.WinForms
             this.Controls.Add(regForm);
             regForm.Show();
         }
-
+        private string email;
         private void SubmitBtn_Click(object sender, EventArgs e)
         {
             MySqlConnection connection = databaseConnection.DataBaseConnection();
-            MessageBox.Show(loginService.Login(connection,EmailTextBox.Text,PasswordTextBox.Text).ToString());
+            var loginResult = loginService.Login(connection, EmailTextBox.Text, PasswordTextBox.Text).ToString();
+            if (loginResult== "EmailNotVerified")
+            {
+                email = EmailTextBox.Text;
+                EmailVerificationForm emailVerificationForm = new EmailVerificationForm();
+                emailVerificationForm.ShowDialog(this);
+            }
+            MessageBox.Show(loginResult);
+        }
+        internal string emailVerification
+        {
+            get { return email; }
         }
     }
 }
