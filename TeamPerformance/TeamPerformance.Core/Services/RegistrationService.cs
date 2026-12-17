@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices.JavaScript;
 using System.Text;
 using MySql.Data.MySqlClient;
 using TeamPerformance.Core.Interfaces;
@@ -9,7 +8,7 @@ using TeamPerformance.Core.Validators;
 
 namespace TeamPerformance.Core.Services
 {
-    internal class RegistrationService
+    public class RegistrationService
     {
         public enum RegistrationResult
         {
@@ -38,14 +37,18 @@ namespace TeamPerformance.Core.Services
                 return RegistrationResult.InvalidInput;
             }
 
+            try
+            {
+                
             if(_userRepository.EmailExists(connection,email))
             {
                 return RegistrationResult.EmailAlreadyExists;
             }
             
-            User newUser = new User(firstname, lastname, email, password, phonenumber, DateOnly.FromDateTime(DateTime.Now));
+            User newUser = new User(firstname, lastname, email, _passwordHasher.HashPassword(password), phonenumber, DateOnly.FromDateTime(DateTime.Now));
 
             _userRepository.CreateUser(connection,newUser);
+            } catch{ return RegistrationResult.InvalidInput; }
             
             return RegistrationResult.Success;
         }
