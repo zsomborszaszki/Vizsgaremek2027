@@ -251,7 +251,7 @@
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 15F);
-            label1.Location = new Point(86, 9);
+            label1.Location = new Point(96, 12);
             label1.Name = "label1";
             label1.Size = new Size(82, 28);
             label1.TabIndex = 0;
