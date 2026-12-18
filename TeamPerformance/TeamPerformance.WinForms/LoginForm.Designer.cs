@@ -69,7 +69,6 @@
             // 
             // AboutBtn
             // 
-            AboutBtn.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             AboutBtn.Location = new Point(33, 12);
             AboutBtn.Name = "AboutBtn";
             AboutBtn.Size = new Size(66, 25);
@@ -214,15 +213,14 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            AutoSize = true;
-            ClientSize = new Size(824, 487);
+            ClientSize = new Size(824, 495);
             Controls.Add(FormContainer);
             Controls.Add(LabelTitle);
             Controls.Add(NavBtn2);
             Controls.Add(AboutBtn);
             Controls.Add(LoginBtn);
             Controls.Add(RegisterBtn);
-            MinimumSize = new Size(840, 526);
+            MinimumSize = new Size(840, 534);
             Name = "LoginForm";
             Text = "Form1";
             Load += LoginForm_Load;
